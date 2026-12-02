@@ -45,6 +45,11 @@ export default function BusinessInformationPage() {
           <h2 className="text-2xl font-bold">Official contact information</h2>
           <dl className="mt-5 space-y-4 text-sm leading-6">
             <Info label="Business name" value={siteConfig.name} />
+            <Info
+              label="Legal business name"
+              value="Mohamed Kamil Insurance Agency, Inc."
+            />
+            <Info label="Quote text support" value="(301) 447-0444" />
             <Info label="Website" value={siteConfig.url} />
             <Info label="Phone" value={siteConfig.contactNumber} />
             <Info label="Email" value={siteConfig.contactEmail} />
