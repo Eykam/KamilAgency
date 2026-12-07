@@ -1,5 +1,3 @@
-// import AboutSection from "./_sections/About"
-
 import type { Metadata } from "next"
 
 import {

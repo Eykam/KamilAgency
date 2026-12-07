@@ -21,8 +21,6 @@ export const aboutMetaData: Metadata = {
     "DC Metro Insurance",
     "Comprehensive Insurance Solutions",
     "Client-Focused Insurance",
-    "Mohamed",
-    "Mohamed Kamil",
     "Kamil Insurance",
     "Kamil Insurance Agency",
     "Kamil Agency",

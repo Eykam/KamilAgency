@@ -25,8 +25,6 @@ export const contactMetaData: Metadata = {
     "Insurance in Indiana",
     "Insurance in West Virginia",
     "Insurance in North Carolina",
-    "Mohamed",
-    "Mohamed Kamil",
   ],
 }
 
