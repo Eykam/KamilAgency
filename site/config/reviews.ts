@@ -3,15 +3,6 @@ import { Review } from "@/types"
 export const reviews: Review[] = [
   {
     stars: 5,
-    text: "I have worked with Mohamed and Jose for a few years now. I have never felt compelled to write a review of an insurance agent but the customer service I've received working with them has been so exceptional. They are far more communicative and respond faster than any other insurance companies I worked with previously. I would highly recommend.",
-    name: "Alexandra Dmuchowski",
-    avatar:
-      "https://lh3.googleusercontent.com/a/ACg8ocINreCwAVyVhpBLw_cDxIiVOtqHyhf6hJJrNM0yf0CxzcyAUYM=w60-h60-p-rp-mo-br100",
-    timestamp: "February 12, 2024",
-    url: "",
-  },
-  {
-    stars: 5,
     text: "Very ready to help. He got me a better rate than I thought possible.",
     name: "Elliott Hays",
     avatar:
@@ -21,29 +12,11 @@ export const reviews: Review[] = [
   },
   {
     stars: 5,
-    text: "Mr. Kamil always takes care of anything I request and does it quickly and correctly.",
-    name: "Diana S.",
-    avatar:
-      "https://lh3.googleusercontent.com/a/ACg8ocIdpD_t9yfXjsGKEGn9GJvd6sCssvBaLQ07gxLZW-GdLEUpAA=w60-h60-p-rp-mo-br100",
-    timestamp: "December 03, 2023",
-    url: "",
-  },
-  {
-    stars: 5,
     text: "Very professional and excellent customer service. Meets my need the best way possible.",
     name: "Authrene H.",
     avatar:
       "https://lh3.googleusercontent.com/a/ACg8ocIdpD_t9yfXjsGKEGn9GJvd6sCssvBaLQ07gxLZW-GdLEUpAA=w60-h60-p-rp-mo-br100",
     timestamp: "April 21, 2023",
-    url: "",
-  },
-  {
-    stars: 5,
-    text: "Mohamed was very helpful and patient in explaining all aspects of the Home owners insurance. I am a first time home buyer and had a ton of questions. I would definitely recommend him to anyone.",
-    name: "srikanth reddy",
-    avatar:
-      "https://lh3.googleusercontent.com/a/ACg8ocIdpD_t9yfXjsGKEGn9GJvd6sCssvBaLQ07gxLZW-GdLEUpAA=w60-h60-p-rp-mo-br100",
-    timestamp: "June 02, 2020",
     url: "",
   },
   {

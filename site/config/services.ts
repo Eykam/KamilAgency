@@ -47,8 +47,6 @@ export const servicesMetaData: Metadata = {
     "Insurance in West Virginia",
     "Insurance in North Carolina",
     "Personalized Insurance Service",
-    "Mohamed",
-    "Mohamed Kamil",
   ],
 }
 export const services: Service[] = [

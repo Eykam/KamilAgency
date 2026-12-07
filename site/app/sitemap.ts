@@ -23,7 +23,6 @@ const routes = [
   "/docs",
   "/guides",
   "/guides/state-minimum",
-  "/about-us/team/mohamed-kamil",
 
   "/about-us/team/amgad-kamil",
   "/about-us/team/jesa-esquillo",

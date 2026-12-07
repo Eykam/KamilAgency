@@ -10,7 +10,7 @@ export const siteConfig: SiteConfig = {
   url: "https://www.kamilagency.com",
   quoteURL:
     "https://adb4.superioraccess.com/Platform.aspx?j=JyWP37Ak5A5VzpUOJ6EqMw%3d%3d&t=Ts2us1y3JpYfWhn3OZt9HYSD4gEC%2fk1r5rhXtiIO1A8cMiXa8oAp%2bPv2GzROr%2fa6zLwouEgCgwC8EXRpmCFaJQ%3d%3d",
-  commercialQuoteURL: "https://app.boldpenguin.com/start/mohamedkamil",
+  commercialQuoteURL: "/quote/commercial/start",
   medicareQuoteURL:
     "https://eosadvisor.com/advisor/ADS1718137118673475/public",
   travelInsuranceURL: "https://www.tmetravelinsurance.com/?referrer=mki770",

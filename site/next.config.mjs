@@ -69,11 +69,6 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: "/team/mohamed-kamil",
-        destination: "/about-us/team/mohamed-kamil",
-        permanent: true,
-      },
-      {
         source: "/about-us/speak-to-one-of-our-expert-brokers-6377026",
         destination: "/contact-us",
         permanent: true,
