@@ -1,5 +1,7 @@
 "use client"
 
+import { visitAttribution } from "@/lib/lead-attribution"
+
 import { FormEvent, useState } from "react"
 
 import { trackAnalyticsEvent } from "@/lib/analytics"
@@ -22,6 +24,7 @@ export function ArabicQuoteForm() {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({
+        attribution: visitAttribution(),
         name: fields.name,
         email: fields.email,
         phone: fields.phone,

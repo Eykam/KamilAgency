@@ -1,5 +1,7 @@
 "use client"
 
+import { visitAttribution } from "@/lib/lead-attribution"
+
 import { FormEvent, useRef, useState } from "react"
 
 import { siteConfig } from "@/config/site"
@@ -53,6 +55,7 @@ export function CommercialPrequalificationForm() {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({
+        attribution: visitAttribution(),
         name: fields.name,
         email: fields.email,
         phone: fields.phone,

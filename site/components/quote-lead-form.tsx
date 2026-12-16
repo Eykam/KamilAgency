@@ -25,6 +25,16 @@ function getQuoteDestination(coverage: string) {
   return "/contact-us"
 }
 
+function personalRequest(coverage: string) {
+  if (coverage === "Home and auto") return "/quote/request?line=bundle"
+  if (coverage === "Auto") return "/quote/request?line=auto"
+  if (coverage === "Condo" || coverage === "Renters")
+    return "/quote/request?line=property"
+  if (["Homeowners", "Landlord", "Vacant home"].includes(coverage))
+    return "/quote/request?line=home"
+  return "/contact-us"
+}
+
 export function QuoteLeadForm() {
   const [coverage, setCoverage] = useState("Home and auto")
   const destination = getQuoteDestination(coverage)
@@ -62,10 +72,13 @@ export function QuoteLeadForm() {
         href={destination}
         className="inline-flex h-11 w-full items-center justify-center rounded-md bg-primary px-8 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
         onClick={() =>
-          trackAnalyticsEvent(isExternal ? "quote_handoff" : "quote_category_select", {
-            quote_type: coverage,
-            link_location: "quote_path_selector",
-          })
+          trackAnalyticsEvent(
+            isExternal ? "quote_handoff" : "quote_category_select",
+            {
+              quote_type: coverage,
+              link_location: "quote_path_selector",
+            }
+          )
         }
       >
         {isPersonalQuote ? "Start Secure Home & Auto Quote" : "Continue"}
@@ -75,13 +88,14 @@ export function QuoteLeadForm() {
           ? "You’ll enter your contact and coverage details once in our quoting provider’s secure form. A price indication depends on the information you provide and carrier availability."
           : "We’ll guide you to the right next step for this coverage."}
       </p>
-      <p className="text-center text-sm">
-        Prefer help from our team?{" "}
-        <a href="/contact-us" className="font-medium text-primary underline">
-          Ask an agent to contact you
-        </a>
-        .
-      </p>
+      <a
+        href={personalRequest(coverage)}
+        className="flex min-h-[44px] items-center justify-center rounded-lg border border-primary px-3 py-2 text-center text-sm font-medium hover:bg-muted"
+      >
+        {personalRequest(coverage) === "/contact-us"
+          ? "Ask an agent to contact you"
+          : "Request a personal quote with an agent"}
+      </a>
     </div>
   )
 }

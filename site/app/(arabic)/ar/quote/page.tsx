@@ -30,7 +30,10 @@ export default function ArabicQuotePage() {
         </p>
         <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
           <a
-            href="tel:+12404007393"
+            href="/quote/request?lang=ar"
+            className="inline-flex h-11 items-center justify-center rounded-md bg-blue-700 px-5 font-medium text-white"
+          >اطلب عرض تأمين شخصي</a>
+          <a href="tel:+12404007393"
             className="inline-flex h-11 items-center justify-center rounded-md bg-primary px-6 font-medium text-primary-foreground"
           >
             اتصل على ‎(240) 400-7393
