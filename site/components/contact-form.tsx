@@ -1,5 +1,7 @@
 "use client"
 
+import { visitAttribution } from "@/lib/lead-attribution"
+
 import { FormEvent, useState } from "react"
 
 import { trackAnalyticsEvent } from "@/lib/analytics"
@@ -42,7 +44,7 @@ export default function ContactForm() {
     const response = await fetch("/api/contact", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify(fields),
+      body: JSON.stringify({ ...fields, attribution: visitAttribution() }),
     }).catch(() => null)
 
     if (!response?.ok) {

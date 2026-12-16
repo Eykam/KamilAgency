@@ -78,16 +78,24 @@ export default function QuotePage() {
               Get A Quote
             </h1>
             <p className="max-w-[800px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-              Select the category that suits you best. Our comparative rater
-              will find you the best policy by comparing multiple insurers.
-              <br />
-              <br />
-              <span className="text-lg font-semibold md:text-2xl/relaxed lg:text-lg/relaxed xl:text-2xl/relaxed">
-                Need help deciding? Check out our{" "}
-                <a href="/#faq" className="font-semibold underline">
-                  FAQs
-                </a>
-              </span>
+              Ask an agent for a quote or choose a self-service option below.
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-5">
+              <a
+                href="/quote/request"
+                className="rounded-xl bg-blue-700 px-5 py-3 font-semibold text-white hover:bg-blue-800"
+              >
+                Request a personal quote
+              </a>
+              <a href="/quote/request?lang=es" lang="es" className="underline">
+                Español
+              </a>
+              <a href="/quote/request?lang=ar" lang="ar" className="underline">
+                العربية
+              </a>
+            </div>
+            <p className="text-sm text-muted-foreground">
+              Auto, home, condo, renters and bundles
             </p>
           </div>
         </div>
@@ -119,9 +127,9 @@ export default function QuotePage() {
             </p>
             <p>
               Insurance options and eligibility vary by carrier and state.
-              Requesting a quote does not bind coverage. If you are unsure
-              which category to choose, use the form below or contact Kamil
-              Agency for personal assistance in English, Spanish, or Arabic.
+              Requesting a quote does not bind coverage. If you are unsure which
+              category to choose, use the form below or contact Kamil Agency for
+              personal assistance in English, Spanish, or Arabic.
             </p>
           </div>
         </section>

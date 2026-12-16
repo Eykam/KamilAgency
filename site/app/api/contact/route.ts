@@ -1,13 +1,29 @@
 import { createHash } from "node:crypto"
 import { NextResponse } from "next/server"
-import { ServerClient } from "postmark"
+
 import { z } from "zod"
 
-import { siteConfig } from "@/config/site"
+import { capture } from "@/lib/lead-delivery"
+import { quoteSchema, quoteSummary } from "@/lib/quote-request"
+const tag = z
+  .string()
+  .max(64)
+  .regex(/^[a-z0-9_. -]*$/i)
+const touch = z.object({
+  source: tag,
+  medium: tag,
+  campaign: tag,
+  landing: tag,
+})
 
 const contactSchema = z
   .object({
-    name: z.string().trim().min(2).max(100),
+    name: z
+      .string()
+      .trim()
+      .min(2)
+      .max(100)
+      .regex(/^[^\r\n]+$/),
     email: z
       .union([z.string().trim().email().max(254), z.literal("")])
       .optional()
@@ -20,13 +36,28 @@ const contactSchema = z
       .max(80)
       .optional()
       .default("General Inquiry"),
-    message: z.string().trim().min(10).max(2000),
+    message: z.string().trim().min(10).max(2000).optional(),
+    quote: quoteSchema.optional(),
+    attribution: z
+      .object({ first: touch, last: touch })
+      .optional()
+      .catch(undefined),
     website: z.string().max(0).optional().default(""),
   })
-  .refine(({ email, phone }) => Boolean(email || phone), {
-    message: "An email address or phone number is required.",
-    path: ["phone"],
-  })
+  .refine(
+    ({ email, phone, quote, message }) => {
+      if (!quote) return Boolean(message && (email || phone))
+      return quote.by === "email"
+        ? Boolean(email && !phone)
+        : !email &&
+            /^[+()0-9 .-]+$/.test(phone) &&
+            /^1?\d{10}$/.test(phone.replace(/\D/g, ""))
+    },
+    {
+      message: "An email address or phone number is required.",
+      path: ["phone"],
+    }
+  )
 
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000
 const RATE_LIMIT_MAX_REQUESTS = 5
@@ -46,6 +77,12 @@ function getClientKey(request: Request) {
 function isRateLimited(request: Request) {
   const now = Date.now()
   const key = getClientKey(request)
+  if (rateLimitStore.size >= 5000) {
+    for (const [ip, times] of Array.from(rateLimitStore))
+      if (times[times.length - 1] < now - RATE_LIMIT_WINDOW_MS)
+        rateLimitStore.delete(ip)
+    if (rateLimitStore.size >= 5000 && !rateLimitStore.has(key)) return true
+  }
   const recent = (rateLimitStore.get(key) || []).filter(
     (timestamp) => now - timestamp < RATE_LIMIT_WINDOW_MS
   )
@@ -79,7 +116,25 @@ export async function POST(request: Request) {
     )
   }
 
-  const payload = await request.json().catch(() => null)
+  if (
+    !request.headers
+      .get("content-type")
+      ?.toLowerCase()
+      .startsWith("application/json")
+  )
+    return NextResponse.json({ error: "Expected JSON." }, { status: 415 })
+  const text = await request.text()
+  if (Buffer.byteLength(text) > MAX_BODY_BYTES)
+    return NextResponse.json(
+      { error: "Form submission is too large." },
+      { status: 413 }
+    )
+  let payload: unknown
+  try {
+    payload = JSON.parse(text)
+  } catch {
+    payload = null
+  }
   const parsed = contactSchema.safeParse(payload)
 
   if (!parsed.success) {
@@ -92,7 +147,7 @@ export async function POST(request: Request) {
   const token = process.env.POSTMARK_API_TOKEN
   const from = process.env.SMTP_FROM
 
-  if (!token || !from) {
+  if ((!token || !from) && !process.env.LEAD_DATABASE_URL) {
     console.error("Contact form email configuration is missing.")
     return NextResponse.json(
       { error: "Email service unavailable." },
@@ -100,30 +155,21 @@ export async function POST(request: Request) {
     )
   }
 
-  const { name, email, phone, insuranceType, message } = parsed.data
-  const client = new ServerClient(token)
-  const safeName = name.replace(/[\r\n]/g, " ")
-  const safeInsuranceType = insuranceType.replace(/[\r\n]/g, " ")
-
+  const { name, email, phone, attribution, quote, insuranceType, message } =
+    parsed.data
   try {
-    await client.sendEmail({
-      From: from,
-      To: siteConfig.contactEmail,
-      ...(email ? { ReplyTo: email } : {}),
-      Subject: `${safeInsuranceType} website inquiry from ${safeName}`,
-      TextBody: [
-        `Name: ${name}`,
-        `Email: ${email}`,
-        `Phone: ${phone || "Not provided"}`,
-        `Insurance type: ${insuranceType}`,
-        "",
-        message,
-      ].join("\n"),
+    await capture({
+      name,
+      email,
+      phone,
+      attribution,
+      ...(quote
+        ? quoteSummary(quote)
+        : { insuranceType, message: message!, priority: "Inquiry" }),
     })
-  } catch (error) {
-    console.error("Contact form email delivery failed.", error)
+  } catch {
     return NextResponse.json(
-      { error: "Unable to send your message." },
+      { error: "Unable to deliver your request." },
       { status: 502, headers: { "Cache-Control": "no-store" } }
     )
   }

@@ -1,5 +1,7 @@
 "use client"
 
+import { visitAttribution } from "@/lib/lead-attribution"
+
 import { useEffect } from "react"
 
 import { AnalyticsParameters, trackAnalyticsEvent } from "@/lib/analytics"
@@ -35,6 +37,7 @@ function classifyLink(anchor: HTMLAnchorElement) {
 
 export function ConversionEvents() {
   useEffect(() => {
+    visitAttribution()
     function handleClick(event: MouseEvent) {
       const target = event.target
       if (!(target instanceof Element)) return

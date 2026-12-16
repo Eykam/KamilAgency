@@ -1,5 +1,7 @@
 "use client"
 
+import { visitAttribution } from "@/lib/lead-attribution"
+
 import { FormEvent, useState } from "react"
 import { trackAnalyticsEvent } from "@/lib/analytics"
 import { Button } from "@/components/ui/button"
@@ -23,6 +25,7 @@ export function ReferralForm() {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({
+        attribution: visitAttribution(),
         name: fields.referrerName,
         email: fields.referrerEmail,
         phone: fields.referrerPhone,
