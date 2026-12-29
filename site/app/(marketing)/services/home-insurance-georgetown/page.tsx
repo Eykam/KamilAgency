@@ -5,9 +5,9 @@ import LocalSeoPage from "@/components/local-seo-page"
 const canonicalPath = "/services/home-insurance-georgetown"
 
 export const metadata: Metadata = {
-  title: "Home Insurance in Georgetown, Washington, DC",
+  title: "Georgetown, DC Home Insurance Agent | Rowhouses & Condos",
   description:
-    "Compare homeowners insurance for Georgetown rowhouses, condos, historic homes, and other properties with a local Washington, DC insurance agency.",
+    "Speak with an independent agent on Wisconsin Avenue about a Georgetown rowhouse or condo. See what to gather before closing or a renovation.",
   keywords:
     "home insurance Georgetown DC, homeowners insurance Georgetown Washington DC, rowhouse insurance DC, historic home insurance Georgetown, home insurance near Glover Park",
   alternates: { canonical: canonicalPath },
@@ -40,6 +40,7 @@ export default function GeorgetownHomeInsurancePage() {
   return (
     <LocalSeoPage
       canonicalPath={canonicalPath}
+      quoteUrl="/quote/request?line=home"
       eyebrow="Georgetown and nearby DC neighborhoods"
       title="Home Insurance in Georgetown, Washington, DC"
       description="Get local help comparing coverage for a Georgetown home, rowhouse, condo, or investment property from an independent agency on Wisconsin Avenue."

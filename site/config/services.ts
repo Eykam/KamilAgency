@@ -89,7 +89,7 @@ export const services: Service[] = [
     descriptionLong:
       "Auto insurance can help cover injuries, property damage, vehicle repairs, theft, and other losses, depending on the policy you choose. Our Washington, DC team explains liability, collision, comprehensive, medical payments, and uninsured motorist options in plain language. We help drivers compare limits and deductibles for the way they use their vehicles.",
     icon: Icons.car({}),
-    quoteURL: "/contact-us#info",
+    quoteURL: "/quote/request?line=auto",
     docsURL: "/docs",
     pageURL: "/services/auto-insurance",
     imageURL: "/images/services/auto.webp",
@@ -120,7 +120,7 @@ export const services: Service[] = [
     descriptionLong:
       "Renters insurance can help replace belongings after a covered loss and provide personal liability protection. It may also help with additional living expenses if a covered event makes your rental temporarily uninhabitable. Our Washington, DC team helps tenants compare coverage limits, deductibles, and options for their apartment, condo, or rental home.",
     icon: Icons.renter({}),
-    quoteURL: "/contact-us#info",
+    quoteURL: "/quote/request?line=property",
     docsURL: "/docs",
     pageURL: "/services/renters-insurance",
     imageURL: "/images/services/renters.webp",

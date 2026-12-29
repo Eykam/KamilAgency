@@ -31,6 +31,7 @@ const routes = [
   "/quote",
   "/quote/commercial",
   "/quote/personal",
+  "/quote/request",
   "/refer-a-friend",
   "/reviews",
   "/es",

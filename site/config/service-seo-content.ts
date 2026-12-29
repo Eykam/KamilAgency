@@ -68,6 +68,13 @@ export const serviceSeoContent: Record<string, ServiceSeoContent> = {
         ],
       },
       {
+        heading: "Buying a DC rowhouse or renewing your home policy?",
+        paragraphs: [
+          "For a purchase, ask your lender for the name and address it wants on the proof of insurance, the closing date and the deadline for the documents. For a renovation in Georgetown or Glover Park, bring the scope of work and tell the agent whether anyone will live in the home during construction.",
+          "For a renewal, put your current declarations page beside the new offer. Flag any change in the dwelling limit, deductible or water backup coverage. Ask the agent to compare the same limits and deductibles before comparing prices.",
+        ],
+      },
+      {
         heading: "Information to Gather for a DC Home Insurance Quote",
         paragraphs: [
           "Accurate property details help an agent compare available home insurance quotes without relying on assumptions. For a purchase, start before the lender's deadline so there is time to review the inspection, requested coverage, and any underwriting questions.",
@@ -100,7 +107,7 @@ export const serviceSeoContent: Record<string, ServiceSeoContent> = {
       description:
         "Tell Kamil Agency about your home, rebuilding details, deductible preferences, and current coverage. We can help you compare available homeowners insurance options and understand the differences before you choose.",
       primaryLabel: "Request a Home Insurance Quote",
-      primaryHref: "/quote/personal",
+      primaryHref: "/quote/request?line=home",
       secondaryLabel: "Call (240) 400-7393",
       secondaryHref: "tel:+12404007393",
     },
@@ -209,7 +216,7 @@ export const serviceSeoContent: Record<string, ServiceSeoContent> = {
       description:
         "Tell Kamil Agency about your drivers, vehicles, current coverage, and deductible preferences. Our local team can help you review available options in English, Spanish, or Arabic.",
       primaryLabel: "Request an Auto Insurance Quote",
-      primaryHref: "/quote/personal",
+      primaryHref: "/quote/request?line=auto",
       secondaryLabel: "Call (240) 400-7393",
       secondaryHref: "tel:+12404007393",
     },
@@ -358,6 +365,18 @@ export const serviceSeoContent: Record<string, ServiceSeoContent> = {
     ],
     sections: [
       {
+        heading: "Need proof of renters insurance before move-in?",
+        paragraphs: [
+          "Ask the leasing office for its exact insurance instructions before you request a quote. For a DC apartment with a separate unit number, check that the building address and apartment number match the lease.",
+        ],
+        bullets: [
+          "Confirm the move-in date and when the leasing office needs proof.",
+          "Copy the requested liability limit and the property manager’s exact name and mailing address.",
+          "Ask whether the office accepts a declarations page or needs another document, and where to send it.",
+          "If you share a rowhouse, ask the agent who would be named on the policy and what each roommate needs to provide.",
+        ],
+      },
+      {
         heading: "What Renters Insurance Covers in Washington, DC",
         paragraphs: [
           "A renters insurance policy can combine personal property, personal liability, medical payments, and additional living expense coverage. Personal property coverage may help repair or replace belongings after an eligible covered event. Liability coverage may respond when a renter is legally responsible for another person's injury or property damage, subject to the policy's terms and limits.",
@@ -392,6 +411,15 @@ export const serviceSeoContent: Record<string, ServiceSeoContent> = {
         ],
       },
     ],
+    cta: {
+      heading: "Request a DC renters insurance quote",
+      description:
+        "Choose Condo or renters, then select I rent my home. Tell us when you need coverage and whether you prefer a call or email. Our team can help in English, Spanish or Arabic.",
+      primaryLabel: "Request a renters quote",
+      primaryHref: "/quote/request?line=property",
+      secondaryLabel: "Call (240) 400-7393",
+      secondaryHref: "tel:+12404007393",
+    },
     relatedLinks: [
       {
         href: "/blog/renters-insurance-washington-dc-guide",
