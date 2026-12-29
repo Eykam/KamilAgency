@@ -5,9 +5,9 @@ import { services } from "@/config/services"
 import ServicePage from "@/components/service-page"
 
 export const metadata: Metadata = {
-  title: "Renters Insurance in Washington, DC",
+  title: "Renters Insurance in Washington, DC | Move-In Quotes",
   description:
-    "Compare renters insurance in Washington, DC for belongings, personal liability, and temporary living costs with a multilingual independent insurance agency.",
+    "Moving into a DC apartment? Check what your lease asks for, compare renters quotes and ask a local agent about proof of insurance before you pick up the keys.",
   keywords:
     "renters insurance, rental insurance, D.C. renters insurance, Maryland renters insurance, Virginia renters insurance, tenant insurance, belongings protection",
   alternates: { canonical: "/services/renters-insurance" },
