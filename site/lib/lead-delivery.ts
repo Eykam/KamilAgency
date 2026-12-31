@@ -17,6 +17,7 @@ export type Inquiry = {
   message: string
   insuranceType: string
   priority: string
+  personalQuote?: boolean
   attribution?: Attribution
 }
 type Sql = ReturnType<typeof postgres>
@@ -67,7 +68,9 @@ export async function sendInquiry(data: Inquiry, id: string) {
     [t.source, t.medium, t.campaign || "untagged", t.landing].join(" / ")
   const receipt = await new ServerClient(token, { timeout: 7 }).sendEmail({
     From: from,
-    To: siteConfig.contactEmail,
+    To: data.personalQuote
+      ? siteConfig.contactEmail.replace(/^info@/, "mkamil@")
+      : siteConfig.contactEmail,
     ...(email ? { ReplyTo: email } : {}),
     Subject: (
       "[" +

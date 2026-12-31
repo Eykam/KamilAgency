@@ -24,12 +24,25 @@ export const quoteSchema = z
     by: z.enum(["email", "phone"]),
     compare: z.boolean().default(false),
     permission: z.literal(true),
+    uploadLink: z.boolean().default(false),
+    renewal: z
+      .string()
+      .regex(/^20\d\d-(0[1-9]|1[0-2])$/)
+      .optional(),
+    carrier: z
+      .string()
+      .trim()
+      .min(1)
+      .max(80)
+      .regex(/^[^\r\n]+$/)
+      .optional(),
   })
   .refine((q) => q.detail < choices[q.line].length)
 export type RequestDetails = z.infer<typeof quoteSchema>
 export function quoteSummary(q: RequestDetails) {
   const priority = ["Urgent", "Soon", "Planning"][q.timing]
   return {
+    personalQuote: true,
     insuranceType: lineNames[q.line],
     priority,
     message: [
@@ -39,6 +52,11 @@ export function quoteSummary(q: RequestDetails) {
         ? ["Also requested a bundle comparison."]
         : []),
       "Start: " + speed[q.timing],
+      ...(q.carrier ? ["Current carrier: " + q.carrier] : []),
+      ...(q.renewal ? ["Renewal month: " + q.renewal] : []),
+      ...(q.uploadLink
+        ? ["Action requested: Arrange a private declarations upload link."]
+        : []),
       "Requested contact: " + q.by + " · " + languages[q.lang],
       "Requested a response about this quote only.",
     ].join("\n"),

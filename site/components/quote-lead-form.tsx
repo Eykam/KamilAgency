@@ -28,10 +28,11 @@ function getQuoteDestination(coverage: string) {
 function personalRequest(coverage: string) {
   if (coverage === "Home and auto") return "/quote/request?line=bundle"
   if (coverage === "Auto") return "/quote/request?line=auto"
-  if (coverage === "Condo" || coverage === "Renters")
-    return "/quote/request?line=property"
-  if (["Homeowners", "Landlord", "Vacant home"].includes(coverage))
-    return "/quote/request?line=home"
+  if (coverage === "Condo") return "/quote/request?line=property&detail=0"
+  if (coverage === "Renters") return "/quote/request?line=property&detail=1"
+  if (coverage === "Landlord") return "/quote/request?line=home&detail=2"
+  if (coverage === "Vacant home") return "/quote/request?line=home&detail=3"
+  if (coverage === "Homeowners") return "/quote/request?line=home"
   return "/contact-us"
 }
 

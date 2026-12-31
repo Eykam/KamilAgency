@@ -1,4 +1,5 @@
 import { Metadata } from "next"
+import { areas } from "@/config/local-quotes"
 import Link from "next/link"
 
 import { businessIndustries } from "@/config/business-industries"
@@ -140,11 +141,15 @@ export default async function ServicesPage() {
           Popular local insurance searches
         </h2>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
-          Start with focused guidance for common Washington, DC personal and
-          business insurance needs.
+          Start with focused guidance for personal and business insurance needs
+          in DC, Maryland and Virginia.
         </p>
         <div className="mt-5 flex flex-wrap justify-center gap-3">
           {[
+            ...areas.map((a) => [
+              a.place + " · " + a.product,
+              "/insurance/" + a.slug,
+            ]),
             ["Vacant homes", "/services/vacant-home-insurance"],
             ["Landlords", "/services/landlord-insurance"],
             ["Condo owners", "/services/condo-insurance"],

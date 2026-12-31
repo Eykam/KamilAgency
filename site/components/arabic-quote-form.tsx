@@ -26,6 +26,7 @@ export function ArabicQuoteForm() {
       body: JSON.stringify({
         attribution: visitAttribution(),
         name: fields.name,
+        insuranceType: fields.coverageType === "auto" ? "Auto Insurance" : fields.coverageType === "home" ? "Homeowners Insurance" : undefined,
         email: fields.email,
         phone: fields.phone,
         website: fields.website,
