@@ -16,6 +16,17 @@ const touch = z.object({
   landing: tag,
 })
 
+const personalLines = new Set([
+  "Auto Insurance",
+  "Homeowners Insurance",
+  "Condo Insurance",
+  "Renters Insurance",
+  "Landlord Insurance",
+  "Vacant Home Insurance",
+  "Umbrella Insurance",
+  "Life Insurance",
+])
+
 const contactSchema = z
   .object({
     name: z
@@ -165,7 +176,12 @@ export async function POST(request: Request) {
       attribution,
       ...(quote
         ? quoteSummary(quote)
-        : { insuranceType, message: message!, priority: "Inquiry" }),
+        : {
+            insuranceType,
+            message: message!,
+            priority: "Inquiry",
+            personalQuote: personalLines.has(insuranceType),
+          }),
     })
   } catch {
     return NextResponse.json(

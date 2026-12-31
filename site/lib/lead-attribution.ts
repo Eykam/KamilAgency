@@ -1,3 +1,5 @@
+import { areas } from "@/config/local-quotes"
+
 // Record only campaign labels and a known page category. Never store raw URLs,
 // contact details, search terms or advertising click identifiers here.
 export type Touch = {
@@ -23,8 +25,15 @@ export function captureTouch(
     params.has("gclid") || params.has("wbraid") || params.has("gbraid")
   const meta = params.has("fbclid")
   let ref = ""
+  let maps = false
   try {
-    const host = new URL(referrer).hostname.toLowerCase()
+    const from = new URL(referrer)
+    const host = from.hostname.toLowerCase()
+    maps =
+      host === "maps.google.com" ||
+      host === "maps.app.goo.gl" ||
+      ((host === "www.google.com" || host === "google.com") &&
+        /^\/maps(?:\/|$)/.test(from.pathname))
     if (host !== url.hostname && !/(^|\.)kamilagency\.com$/.test(host)) {
       ref =
         ["google", "bing", "facebook", "instagram", "linkedin", "yahoo"].find(
@@ -40,28 +49,42 @@ export function captureTouch(
     (google ? "google" : meta ? "facebook" : "")
   const medium = label(params.get("utm_medium"))
   if (previous && !source && !campaign && !medium) return previous
+  const local = areas.find((a) => url.pathname === "/insurance/" + a.slug)?.slug
   const path = url.pathname.split("/")[1]
-  const landing = !path
-    ? "homepage"
-    : [
-        "quote",
-        "ar",
-        "business-insurance",
-        "auto-insurance",
-        "home-insurance",
-        "contact-us",
-        "blog",
-        "services",
-        "insurance",
-      ].includes(path)
-    ? path
-    : "other"
+  const landing =
+    local ||
+    (!path
+      ? "homepage"
+      : [
+          "quote",
+          "ar",
+          "business-insurance",
+          "auto-insurance",
+          "home-insurance",
+          "contact-us",
+          "blog",
+          "services",
+          "insurance",
+        ].includes(path)
+      ? path
+      : "other")
   const touch = {
-    source: source || ref || (campaign ? "campaign" : "direct"),
+    source:
+      source || (maps ? "google" : ref) || (campaign ? "campaign" : "direct"),
     medium:
       medium ||
-      (google ? "cpc" : meta ? "social" : ref ? "referral" : "unspecified"),
-    campaign,
+      (google
+        ? "cpc"
+        : meta
+        ? "social"
+        : maps
+        ? "maps"
+        : ["google", "bing", "yahoo"].includes(ref)
+        ? "organic"
+        : ref
+        ? "referral"
+        : "unspecified"),
+    campaign: campaign || local || "",
     landing,
   }
   return { first: previous?.first || touch, last: touch }

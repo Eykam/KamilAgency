@@ -3,6 +3,7 @@ import { allPosts } from "contentlayer/generated"
 
 import { businessIndustries } from "@/config/business-industries"
 import { carrierProfiles } from "@/config/carrier-profiles"
+import { areas } from "@/config/local-quotes"
 import { siteConfig } from "@/config/site"
 
 const routes = [
@@ -41,6 +42,7 @@ const routes = [
   "/es/opiniones",
   "/es/fianzas",
   "/services",
+  ...areas.map(({ slug }) => "/insurance/" + slug),
   "/services/auto-insurance",
   "/services/commercial-auto-insurance",
   "/services/commercial-insurance",

@@ -65,7 +65,29 @@ export function GuidedQuote() {
     const locale = p.get("lang"),
       product = p.get("line") as Line
     if (locale === "es" || locale === "ar") language(locale)
-    if (lines.includes(product)) choose(product)
+    if (lines.includes(product)) {
+      choose(product)
+      const detail = p.get("detail")
+      if (detail && /^[0-3]$/.test(detail) && choices[product][Number(detail)])
+        setDetail(Number(detail))
+      if (p.get("start") === "1") {
+        try {
+          const entry = JSON.parse(sessionStorage.getItem("ka:start") || "null")
+          sessionStorage.removeItem("ka:start")
+          if (
+            entry?.line === product &&
+            entry.expires > Date.now() &&
+            /^\d{5}$/.test(entry.zip)
+          ) {
+            setZip(entry.zip)
+            go(1)
+            return
+          }
+        } catch {
+          /* Allow manual entry below. */
+        }
+      }
+    }
     try {
       const d = JSON.parse(sessionStorage.getItem(draftKey) || "null")
       if (
@@ -117,6 +139,9 @@ export function GuidedQuote() {
       by,
       compare: line !== "bundle" && compare,
       permission: true,
+      uploadLink: f.get("uploadLink") === "on",
+      carrier: String(f.get("carrier") || "").trim() || undefined,
+      renewal: digits(String(f.get("renewal") || "")) || undefined,
     }
     submitting.current = true
     setBusy(true)
@@ -228,7 +253,7 @@ export function GuidedQuote() {
                 </a>
               </div>
             ) : (
-              <form onSubmit={submit}>
+              <form method="post" onSubmit={submit}>
                 <fieldset disabled={busy} className="min-w-0 space-y-5">
                   {step === 0 && (
                     <>
@@ -416,6 +441,48 @@ export function GuidedQuote() {
                           />
                         )}
                       </label>
+                      <details
+                        className="rounded-lg border p-3 text-sm"
+                        onInvalidCapture={(e) => {
+                          e.currentTarget.open = true
+                        }}
+                      >
+                        <summary className="cursor-pointer font-medium">
+                          {t.existing}
+                        </summary>
+                        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                          <label>
+                            {t.carrier}
+                            <input
+                              className={input}
+                              maxLength={80}
+                              name="carrier"
+                              autoComplete="off"
+                            />
+                          </label>
+                          <label>
+                            {t.renewal}
+                            <input
+                              className={input + " min-w-0"}
+                              name="renewal"
+                              type="month"
+                              min="2000-01"
+                              max="2099-12"
+                              pattern="20[0-9]{2}-(0[1-9]|1[0-2])"
+                              placeholder="YYYY-MM"
+                              dir="ltr"
+                            />
+                          </label>
+                        </div>
+                        <label className="mt-4 flex items-start gap-2">
+                          <input
+                            type="checkbox"
+                            name="uploadLink"
+                            className="mt-1 size-4 shrink-0"
+                          />
+                          {t.upload}
+                        </label>
+                      </details>
                       <input
                         name="website"
                         className="hidden"

@@ -1,3 +1,4 @@
+import { areas } from "@/config/local-quotes"
 import Link from "next/link"
 
 const neighborhoods = [
@@ -98,6 +99,19 @@ export default function ServiceAreasSection() {
                 ) : (
                   <>{neighborhood.name}, DC</>
                 )}
+              </li>
+            ))}
+          </ul>
+          <h3 className="mt-6 text-lg font-semibold">Local insurance guides</h3>
+          <ul className="mt-3 space-y-2">
+            {areas.map((a) => (
+              <li key={a.slug}>
+                <Link
+                  href={"/insurance/" + a.slug}
+                  className="text-sm font-medium text-accent hover:underline"
+                >
+                  {a.product} in {a.place}
+                </Link>
               </li>
             ))}
           </ul>
